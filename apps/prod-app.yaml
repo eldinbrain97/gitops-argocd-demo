@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/eldinbrain97/gitops-argocd-demo.git
+    targetRevision: main
+    path: manifests/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-prod
+  # No automated policy — prod syncs are triggered manually / via approval
+  # for controlled, audited rollouts.
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

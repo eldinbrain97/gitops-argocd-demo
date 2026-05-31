@@ -1,0 +1,22 @@
+# Root "app-of-apps" — apply this once; it manages the per-env Applications
+# under apps/. Argo CD watches the apps/ directory and creates each child App.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/eldinbrain97/gitops-argocd-demo.git
+    targetRevision: main
+    path: apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
